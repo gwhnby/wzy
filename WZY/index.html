@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>马原核心知识点卡片</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: "微软雅黑", sans-serif; background: #f0f2f5; padding: 20px 0; }
+        .title-bar { text-align: center; margin-bottom: 30px; }
+        .title-bar h1 { color: #1a56db; font-size: 24px; }
+        .title-bar p { color: #666; font-size: 14px; margin-top: 8px; }
+
+        /* 分类标签栏 */
+        .tab-bar { max-width: 1100px; margin: 0 auto 25px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+        .tab { padding: 8px 18px; background: white; border-radius: 20px; font-size: 14px; color: #333; cursor: pointer; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+        .tab.active { background: #1a56db; color: white; }
+
+        /* 卡片容器 */
+        .card-container { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; padding: 0 15px; }
+        
+        /* 知识点卡片 */
+        .card { background: white; border-radius: 10px; padding: 22px; box-shadow: 0 3px 8px rgba(0,0,0,0.06); transition: transform 0.3s; }
+        .card:hover { transform: translateY(-5px); }
+        .card .tag { display: inline-block; padding: 4px 10px; background: #e6f0ff; color: #1a56db; font-size: 12px; border-radius: 4px; margin-bottom: 12px; }
+        .card h3 { color: #1d2129; font-size: 18px; margin-bottom: 10px; }
+        .card p { color: #4e5969; font-size: 15px; line-height: 1.6; }
+
+        /* 底部 */
+        footer { text-align: center; margin-top: 40px; padding: 15px 0; color: #86909c; font-size: 13px; }
+    </style>
+</head>
+<body>
+    <!-- 标题区 -->
+    <div class="title-bar">
+        <h1>马克思主义基本原理 · 知识点卡片</h1>
+        <p>按类别快速查阅核心考点</p >
+    </div>
+
+    <!-- 分类标签 -->
+    <div class="tab-bar">
+        <div class="tab active">全部</div>
+        <div class="tab">辩证唯物论</div>
+        <div class="tab">唯物辩证法</div>
+        <div class="tab">历史唯物主义</div>
+        <div class="tab">政治经济学</div>
+    </div>
+
+    <!-- 卡片内容区 -->
+    <div class="card-container">
+        <!-- 辩证唯物论卡片 -->
+        <div class="card">
+            <span class="tag">辩证唯物论</span>
+            <h3>物质的定义</h3>
+            <p>不依赖于人的意识，并能为人的意识所反映的客观实在。物质的唯一特性是客观实在性。</p >
+        </div>
+        <div class="card">
+            <span class="tag">辩证唯物论</span>
+            <h3>物质与意识的关系</h3>
+            <p>物质决定意识，意识是物质的主观反映；意识具有能动作用，能指导人认识和改造世界。</p >
+        </div>
+
+        <!-- 唯物辩证法卡片 -->
+        <div class="card">
+            <span class="tag">唯物辩证法</span>
+            <h3>对立统一规律</h3>
+            <p>事物发展的根本规律，矛盾（对立统一关系）是事物发展的源泉和动力，存在于一切事物中。</p >
+        </div>
+        <div class="card">
+            <span class="tag">唯物辩证法</span>
+            <h3>质量互变规律</h3>
+            <p>事物发展从量变开始，量变积累到临界点引发质变，质变后进入新的量变阶段，循环往复。</p >
+        </div>
+
+        <!-- 历史唯物主义卡片 -->
+        <div class="card">
+            <span class="tag">历史唯物主义</span>
+            <h3>社会存在与社会意识</h3>
+            <p>社会存在（生产方式、地理环境等）决定社会意识；先进社会意识推动社会发展，落后意识阻碍发展。</p >
+        </div>
+        <div class="card">
+            <span class="tag">历史唯物主义</span>
+            <h3>人民群众的历史作用</h3>
+            <p>人民群众是历史的创造者，是社会物质财富、精神财富的创造者，是社会变革的决定力量。</p >
+        </div>
+
+        <!-- 政治经济学卡片 -->
+        <div class="card">
+            <span class="tag">政治经济学</span>
+            <h3>剩余价值的本质</h3>
+            <p>雇佣工人创造的、被资本家无偿占有的、超过劳动力价值的部分，揭示资本主义剥削本质。</p >
+        </div>
+        <div class="card">
+            <span class="tag">政治经济学</span>
+            <h3>资本主义基本矛盾</h3>
+            <p>生产社会化与生产资料资本主义私人占有之间的矛盾，是资本主义经济危机的根源。</p >
+        </div>
+    </div>
+
+    <!-- 底部 -->
+    <footer>
+        马原知识点卡片页 © 2025 | 适用于学习复习
+    </footer>
+
+    <!-- 简单标签切换效果（点击标签筛选卡片） -->
+    <script>
+        const tabs = document.querySelectorAll('.tab');
+        const cards = document.querySelectorAll('.card');
+        
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                // 切换标签激活状态
+                tabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                
+                // 筛选卡片
+                const tabText = tab.textContent;
+                cards.forEach(card => {
+                    const cardTag = card.querySelector('.tag').textContent;
+                    if (tabText === '全部' || tabText === cardTag) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
